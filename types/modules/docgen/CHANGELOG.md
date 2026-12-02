@@ -4,6 +4,19 @@ All notable changes to `@enxoo/docgen`. Versions follow [semantic versioning](ht
 the contract surfaces are listed under "Stability" in the [README](./README.md). Each release
 is the tag `v<version>` of <https://github.com/TeamEnxoo/enxoo-om-docgen>.
 
+## 0.1.2
+
+- The template assistant snapshot route (`PUT`/`DELETE /api/docgen/template-versions/{id}/assistant-snapshot`)
+  checks `ai_assistant.view` in the handler instead of in its route metadata. Same rule and
+  the same 403 for a user without assistant access; the module catalog's lint accepts only
+  DocGen and Open Mercato core features in route metadata.
+- The package ships `AGENTS.md` and `CHANGELOG.md` at its root, and shares the app's `zod`
+  (a peer dependency) instead of pinning its own copy.
+
+### Upgrade notes
+
+Run `module add` with `#v0.1.2`, then `yarn generate`. No migration.
+
 ## 0.1.1
 
 - README: the install steps now approve the release repository for Yarn first

@@ -327,5 +327,6 @@
   "docgen.widget.ready": "Die Vorschau von {fileName} ist bereit.",
   "docgen.widget.recordFallback": "Datensatz",
   "docgen.widget.savedToast": "In den Anhängen ({entity}) als {fileName} gespeichert",
-  "docgen.widget.saving": "Wird gespeichert…"
+  "docgen.widget.saving": "Wird gespeichert…",
+  "docgen.assistant.accessRequired": "Sie benötigen Zugriff auf den KI-Assistenten"
 }

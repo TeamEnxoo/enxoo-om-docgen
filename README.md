@@ -33,7 +33,7 @@ first. From the app root:
 
 ```bash
 yarn config set approvedGitRepositories --json '["https://github.com/teamenxoo/enxoo-om-docgen.git"]'
-yarn mercato module add github:TeamEnxoo/enxoo-om-docgen#v0.1.1 --allow-third-party
+yarn mercato module add github:TeamEnxoo/enxoo-om-docgen#v0.1.2 --allow-third-party
 yarn db:migrate
 yarn generate
 ```

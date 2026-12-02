@@ -327,5 +327,6 @@
   "docgen.widget.ready": "La vista previa de {fileName} está lista.",
   "docgen.widget.recordFallback": "registro",
   "docgen.widget.savedToast": "Guardado en los adjuntos ({entity}) como {fileName}",
-  "docgen.widget.saving": "Guardando…"
+  "docgen.widget.saving": "Guardando…",
+  "docgen.assistant.accessRequired": "Necesitas acceso al asistente de IA"
 }

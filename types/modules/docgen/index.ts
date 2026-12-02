@@ -2,7 +2,7 @@ import type { ModuleInfo } from "@open-mercato/shared/modules/registry";
 export const metadata: ModuleInfo = {
     name: 'docgen',
     title: 'Document Generator',
-    version: '0.1.1',
+    version: '0.1.2',
     description: 'Generates documents (PDF) from record data through versioned data providers and templates.',
     author: 'Enxoo',
     license: 'MIT',

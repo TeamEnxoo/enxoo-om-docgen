@@ -1,6 +1,6 @@
 {
   "name": "@enxoo/docgen",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Generates documents (PDF) from record data through versioned data providers and templates.",
   "keywords": [
     "open-mercato",
@@ -14,7 +14,9 @@
     "dist",
     "types",
     "build.cjs",
-    "README.md"
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -50,8 +52,7 @@
     "awilix": "13.0.5",
     "liquidjs": "10.30.0",
     "lucide-react": "1.66.0",
-    "puppeteer-core": "25.16.0",
-    "zod": "4.6.6"
+    "puppeteer-core": "25.16.0"
   },
   "peerDependencies": {
     "@mikro-orm/core": "^7.2.6",
@@ -66,7 +67,8 @@
     "@tanstack/react-query": "^5.105.1",
     "@tanstack/react-table": "^9.3.1",
     "next": "^16.4.5",
-    "react": "^19.2.8"
+    "react": "^19.2.8",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "typescript": "6.0.3",

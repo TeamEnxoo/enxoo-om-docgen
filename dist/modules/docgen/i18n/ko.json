@@ -327,5 +327,6 @@
   "docgen.widget.ready": "{fileName} 미리보기가 준비되었습니다.",
   "docgen.widget.recordFallback": "레코드",
   "docgen.widget.savedToast": "첨부 파일({entity})에 {fileName}(으)로 저장했습니다",
-  "docgen.widget.saving": "저장 중…"
+  "docgen.widget.saving": "저장 중…",
+  "docgen.assistant.accessRequired": "AI 어시스턴트에 대한 접근 권한이 필요합니다"
 }

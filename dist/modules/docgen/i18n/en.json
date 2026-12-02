@@ -327,5 +327,6 @@
   "docgen.widget.ready": "Preview of {fileName} is ready.",
   "docgen.widget.recordFallback": "record",
   "docgen.widget.savedToast": "Saved to the attachments of this {entity} as {fileName}",
-  "docgen.widget.saving": "Saving…"
+  "docgen.widget.saving": "Saving…",
+  "docgen.assistant.accessRequired": "You need access to the AI assistant"
 }

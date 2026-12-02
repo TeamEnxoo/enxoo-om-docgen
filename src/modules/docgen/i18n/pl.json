@@ -327,5 +327,6 @@
   "docgen.widget.ready": "Podgląd {fileName} jest gotowy.",
   "docgen.widget.recordFallback": "rekord",
   "docgen.widget.savedToast": "Zapisano w załącznikach ({entity}) jako {fileName}",
-  "docgen.widget.saving": "Zapisywanie…"
+  "docgen.widget.saving": "Zapisywanie…",
+  "docgen.assistant.accessRequired": "Potrzebujesz dostępu do asystenta AI"
 }

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { forbidden } from "@open-mercato/shared/lib/crud/errors";
+import { resolveTranslations } from "@open-mercato/shared/lib/i18n/server";
 import { assistantSnapshotSchema } from "../../../../data/validators.js";
 import { deleteAssistantSnapshot, resolveAssistantCache, writeAssistantSnapshot, } from "../../../../lib/assistant/snapshot.js";
 import { docgenError } from "../../../../lib/errors.js";
@@ -7,11 +9,31 @@ import { readJsonBody, resolveDocgenRequest, toErrorResponse } from "../../../..
 import { findVersionInScope } from "../../../../lib/templates.js";
 import { DOCGEN_MAX_BODY_BYTES, DOCGEN_MAX_PART_BYTES } from "../../../../lib/validation.js";
 import { docgenErrorSchema, docgenIdPathParamsSchema, docgenTag } from "../../../openapi.js";
-const features = ['docgen.templates.manage', 'ai_assistant.view'];
+const features = ['docgen.templates.manage'];
+/**
+ * The assistant's own feature. It belongs to the optional `ai_assistant` module, so the route
+ * checks it in the handler, before anything else, with the same 403 as a metadata guard. The
+ * catalog lint knows only `docgen` and `@open-mercato/core` features in `requireFeatures`
+ * (spec 5, Phase 4).
+ */
+const ASSISTANT_FEATURE = 'ai_assistant.view';
 export const metadata = {
     PUT: { requireAuth: true, requireFeatures: features },
     DELETE: { requireAuth: true, requireFeatures: features },
 };
+async function requireAssistantAccess(docgen) {
+    const userId = docgen.scope.userId;
+    const rbac = docgen.ctx.container.resolve('rbacService');
+    const allowed = userId !== null &&
+        (await rbac.userHasAllFeatures(userId, [ASSISTANT_FEATURE], {
+            tenantId: docgen.scope.tenantId,
+            organizationId: docgen.scope.organizationId,
+        }));
+    if (!allowed) {
+        const { translate } = await resolveTranslations();
+        throw forbidden(translate('docgen.assistant.accessRequired', 'You need access to the AI assistant'));
+    }
+}
 const snapshotWriteResponseSchema = z.object({ revision: z.string().uuid(), expiresAt: z.string() });
 /**
  * The caller's own snapshot owner for a version in scope: tenant and user from the auth
@@ -48,6 +70,7 @@ function requireCache(docgen) {
 export async function PUT(request, routeCtx) {
     try {
         const docgen = await resolveDocgenRequest(request);
+        await requireAssistantAccess(docgen);
         const { version, owner } = await resolveOwner(docgen, routeCtx);
         if (version.status !== 'draft')
             throw await docgenError(409, 'not_draft');
@@ -80,6 +103,7 @@ export async function PUT(request, routeCtx) {
 export async function DELETE(request, routeCtx) {
     try {
         const docgen = await resolveDocgenRequest(request);
+        await requireAssistantAccess(docgen);
         const { owner } = await resolveOwner(docgen, routeCtx);
         await deleteAssistantSnapshot(requireCache(docgen), owner);
         return new Response(null, { status: 204 });
@@ -101,6 +125,7 @@ export const openApi = {
             responses: [{ status: 200, description: 'Stored.', schema: snapshotWriteResponseSchema }],
             errors: [
                 { status: 400, description: '`invalid_page_settings` or an invalid request', schema: docgenErrorSchema },
+                { status: 403, description: 'No access to the AI assistant (`ai_assistant.view`)', schema: docgenErrorSchema },
                 { status: 404, description: 'Not found in scope', schema: docgenErrorSchema },
                 { status: 409, description: '`not_draft`', schema: docgenErrorSchema },
                 { status: 413, description: '`body_too_large`', schema: docgenErrorSchema },
@@ -111,7 +136,10 @@ export const openApi = {
             description: 'Idempotent: 204 also when no snapshot exists.',
             tags: [docgenTag],
             responses: [{ status: 204, description: 'Removed.' }],
-            errors: [{ status: 404, description: 'Not found in scope', schema: docgenErrorSchema }],
+            errors: [
+                { status: 403, description: 'No access to the AI assistant (`ai_assistant.view`)', schema: docgenErrorSchema },
+                { status: 404, description: 'Not found in scope', schema: docgenErrorSchema },
+            ],
         },
     },
 };
