@@ -1,0 +1,9 @@
+import { Page, PageBody } from "@open-mercato/ui/backend/Page";
+import TemplatesPageClient from "../../../components/designer/TemplatesPageClient";
+export default function DocgenTemplatesPage() {
+    return (<Page>
+      <PageBody>
+        <TemplatesPageClient />
+      </PageBody>
+    </Page>);
+}

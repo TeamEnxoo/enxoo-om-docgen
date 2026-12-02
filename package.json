@@ -1,0 +1,102 @@
+{
+  "name": "@enxoo/docgen",
+  "version": "0.1.0",
+  "description": "Generates documents (PDF) from record data through versioned data providers and templates.",
+  "keywords": [
+    "open-mercato",
+    "open-mercato-module"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "build.cjs",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./*.json": "./dist/*.json",
+    "./*.ts": {
+      "types": "./types/*.ts",
+      "default": "./dist/*.js"
+    },
+    "./*.tsx": {
+      "types": "./types/*.tsx",
+      "default": "./dist/*.js"
+    },
+    "./*": {
+      "types": [
+        "./types/*.ts",
+        "./types/*.tsx"
+      ],
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "awilix": "13.0.5",
+    "liquidjs": "10.30.0",
+    "lucide-react": "1.66.0",
+    "puppeteer-core": "25.16.0",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@mikro-orm/core": "^7.2.6",
+    "@mikro-orm/decorators": "^7.2.6",
+    "@mikro-orm/migrations": "^7.2.6",
+    "@mikro-orm/postgresql": "^7.2.6",
+    "@open-mercato/ai-assistant": "^0.10.1",
+    "@open-mercato/cache": "^0.10.1",
+    "@open-mercato/core": "^0.10.1",
+    "@open-mercato/shared": "^0.10.1",
+    "@open-mercato/ui": "^0.10.1",
+    "@tanstack/react-query": "^5.105.1",
+    "@tanstack/react-table": "^9.3.1",
+    "next": "^16.4.5",
+    "react": "^19.2.8"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@mikro-orm/core": "7.2.6",
+    "@mikro-orm/decorators": "7.2.6",
+    "@mikro-orm/migrations": "7.2.6",
+    "@mikro-orm/postgresql": "7.2.6",
+    "@open-mercato/ai-assistant": "0.10.1",
+    "@open-mercato/cache": "0.10.1",
+    "@open-mercato/core": "0.10.1",
+    "@open-mercato/shared": "0.10.1",
+    "@open-mercato/ui": "0.10.1",
+    "@tanstack/react-query": "5.105.1",
+    "@tanstack/react-table": "9.3.1",
+    "next": "16.4.5",
+    "react": "19.2.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TeamEnxoo/enxoo-om-docgen.git"
+  },
+  "homepage": "https://github.com/TeamEnxoo/enxoo-om-docgen#readme",
+  "bugs": {
+    "url": "https://github.com/TeamEnxoo/enxoo-om-docgen/issues"
+  },
+  "mercatoModule": {
+    "id": "docgen",
+    "formatVersion": 1
+  }
+}
