@@ -1,7 +1,7 @@
 export const metadata = {
     name: 'docgen',
     title: 'Document Generator',
-    version: '0.1.0',
+    version: '0.1.1',
     description: 'Generates documents (PDF) from record data through versioned data providers and templates.',
     author: 'Enxoo',
     license: 'MIT',

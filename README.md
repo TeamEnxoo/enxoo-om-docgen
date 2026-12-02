@@ -27,16 +27,25 @@ What you get:
 ## Install
 
 DocGen is released as tagged versions of the GitHub repository
-[`TeamEnxoo/enxoo-om-docgen`](https://github.com/TeamEnxoo/enxoo-om-docgen). From the app root:
+[`TeamEnxoo/enxoo-om-docgen`](https://github.com/TeamEnxoo/enxoo-om-docgen). An Open Mercato
+app's Yarn installs Git dependencies only from approved repositories, so approve this one
+first. From the app root:
 
 ```bash
-yarn mercato module add github:TeamEnxoo/enxoo-om-docgen#v0.1.0 --allow-third-party
+yarn config set approvedGitRepositories --json '["https://github.com/teamenxoo/enxoo-om-docgen.git"]'
+yarn mercato module add github:TeamEnxoo/enxoo-om-docgen#v0.1.1 --allow-third-party
 yarn db:migrate
 yarn generate
 ```
 
+- Write the URL in lower case: `module add` requests the repository that way, and the
+  approval must match it exactly.
+- `yarn config set` replaces the list. If the app's `.yarnrc.yml` already approves other
+  repositories, add this URL to its `approvedGitRepositories` list instead.
+
 `module add` installs the package, enables `{ id: 'docgen', from: '@enxoo/docgen' }` in
-`src/modules.ts` and runs the generators. `yarn db:migrate` creates the `docgen_` tables.
+`src/modules.ts` and runs the generators. Yarn's age gate for new npm releases does not apply
+to a Git tag. `yarn db:migrate` creates the `docgen_` tables.
 Admins get every DocGen feature; see [Permissions](#permissions-and-default-grants).
 
 **Upgrade:** run the same `module add` command with the new tag, then `yarn db:migrate` and
